@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --sidebar-width: 240px;
+  --bg: #e0d9ce;
+  --surface: #cbb799;
+  --border: rgba(0, 0, 0, 0.08);
+  --text-primary: #1d1d1f;
+  --text-secondary: #3d2323;
+  --text-tertiary: #783434;
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --nav-active-bg: rgba(0, 113, 227, 0.08);
+  --nav-hover-bg: rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --transition: 0.18s ease;
+}
+
+html[data-theme='dark'] {
+  --bg: #0f1624;
+  --surface: #161f32;
+  --border: rgba(255, 255, 255, 0.07);
+  --text-primary: #e8eaf6;
+  --text-secondary: #8892aa;
+  --text-tertiary: #4a5568;
+  --accent: #5b8dee;
+  --accent-hover: #7aa3f5;
+  --nav-active-bg: rgba(91, 141, 238, 0.12);
+  --nav-hover-bg: rgba(255, 255, 255, 0.04);
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+html {
+  transition: background-color 0.25s ease;
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+#root {
+  height: 100%;
+}

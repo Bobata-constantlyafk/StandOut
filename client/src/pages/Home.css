@@ -1,0 +1,128 @@
+.home {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 60px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.home-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12vh;
+}
+
+.home-title {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.home-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+/* Input row */
+.home-input-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  transition: border-color var(--transition);
+}
+
+.home-input-row:focus-within {
+  border-bottom-color: var(--text-secondary);
+}
+
+.home-input {
+  flex: 1;
+  height: 36px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 300;
+  outline: none;
+}
+
+.home-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.home-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.home-button {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.home-button:hover:not(:disabled) {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+.home-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Result area */
+.home-result {
+  min-height: 200px;
+  padding: 8px 0;
+  text-align: center;
+}
+
+.home-result-text {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--text-primary);
+  font-weight: 300;
+  white-space: pre-wrap;
+  text-align: left;
+}
+
+.home-result-text.placeholder {
+  color: var(--text-tertiary);
+  font-style: italic;
+  text-align: center;
+}
+
+.home-result-text.error {
+  color: #e05252;
+}
+
+/* Cursor */
+.home-result-text::after {
+  content: '|';
+  display: inline-block;
+  color: var(--text-tertiary);
+  animation: blink 1s step-end infinite;
+  margin-left: 1px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}

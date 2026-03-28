@@ -10,7 +10,7 @@
 .home-header {
   display: flex;
   flex-direction: column;
-  margin-bottom: 12vh;
+  gap: 6px;
 }
 
 .home-title {
@@ -92,8 +92,51 @@
   min-height: 200px;
   padding: 8px 0;
   text-align: center;
+  position: relative;
 }
 
+.home-result.has-result {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  text-align: left;
+}
+
+/* Result header row — label + copy button */
+.home-result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.home-result-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.home-copy-button {
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.home-copy-button:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+/* Result text */
 .home-result-text {
   font-size: 14px;
   line-height: 1.85;

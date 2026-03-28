@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useTypewriter } from '../hooks/Usetypewriter';
+import { useTypewriter } from '../hooks/useTypewriter';
 import './Home.css';
 
 type Status = 'idle' | 'loading' | 'done' | 'error';
@@ -8,6 +8,7 @@ export default function Home() {
   const [url, setUrl] = useState('');
   const [resultText, setResultText] = useState('Give us a link for your job position.');
   const [status, setStatus] = useState<Status>('idle');
+  const [copied, setCopied] = useState(false);
 
   const displayed = useTypewriter(resultText);
 
@@ -33,6 +34,12 @@ export default function Home() {
       setResultText(err.message);
       setStatus('error');
     }
+  };
+
+  const handleCopy = async () => {
+    await navigator.clipboard.writeText(resultText);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -65,7 +72,15 @@ export default function Home() {
         </button>
       </div>
 
-      <div className="home-result">
+      <div className={`home-result${status === 'done' ? ' has-result' : ''}`}>
+        {status === 'done' && (
+          <div className="home-result-header">
+            <span className="home-result-label">Cover Letter</span>
+            <button className="home-copy-button" onClick={handleCopy}>
+              {copied ? 'Copied' : 'Copy'}
+            </button>
+          </div>
+        )}
         <div className={`home-result-text${status === 'idle' ? ' placeholder' : ''}${status === 'error' ? ' error' : ''}`}>
           {displayed}
         </div>

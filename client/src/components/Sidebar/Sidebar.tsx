@@ -3,9 +3,9 @@ import { useTheme } from '../../context/ThemeContext';
 import './Sidebar.css';
 
 const navItems = [
-  { label: 'едно', to: '/' },
-  { label: 'две', to: '/two' },
-  { label: 'три', to: '/three' },
+  { label: 'Cover Letter', to: '/' },
+  { label: 'Template Options', to: '/template' },
+  { label: 'CV', to: '/cv' },
 ];
 
 export default function Sidebar() {
